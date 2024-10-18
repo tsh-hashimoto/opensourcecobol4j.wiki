@@ -435,7 +435,9 @@ public class HELLO implements CobolRunnable {
 #### 比較
 `SAMPLE.java` と `HELLO.java` を比較してみる。以下の点が異なっている。
 * COBOLの `PROGRAM-ID` が入るところが変わっている（これは当たり前）。
-* 変数 `public CobolControl[] contList` を定義しているところ
+* `run_module` 関数の変数 `public CobolControl[] contList` を定義しているところ
+
+<details><summary>コード</summary>
 
 ```java
 public CobolControl[] contList = {
@@ -495,8 +497,12 @@ public CobolControl[] contList = {
   };
 ```
 
+</details>
+
 * `init` 関数
   * `c_1_HELLO` という変数（本当に変数かはわからない）が定義されている。
+
+<details><summary>コード</summary>
 
 ```java
 public void init() 
@@ -550,7 +556,11 @@ public void init()
   }
 ```
 
+</details>
+
 * `initAttr` 関数
+
+<details><summary>コード</summary>
 
 ```java
 private void initAttr() {
@@ -567,6 +577,7 @@ private void initAttr() {
   }
 ```
 
+</details>
 
 ## 変数の変換
 
