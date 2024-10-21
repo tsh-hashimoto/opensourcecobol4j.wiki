@@ -88,3 +88,6 @@ parallel-tests: error: required file './test-driver' not found
 parallel-tests:   'automake --add-missing' can install 'test-driver'
 ```
 -> 'automake --add-missing' を実行して再度 `autoreconf` を実行する。
+
+# 対応結果
+* [PR#515](https://github.com/opensourcecobol/opensourcecobol4j/pull/515)
