@@ -27,7 +27,16 @@ b_a__grp = b_5;
 b_b__grp = b_5.getSubDataStorage(9);
 ```
 
-## 完成形
+ちなみに、`-fserial-variable` を付けずに変換すると以下のようになる。
+```java
+b_RETURN_CODE = new CobolDataStorage(4);  /* RETURN-CODE */
+b_grp = new CobolDataStorage(18);  /* grp */
+b_c = new CobolDataStorage(9);	/* c */
+b_d = new CobolDataStorage(9);	/* d */
+b_a__grp = b_grp;
+b_b__grp = b_grp.getSubDataStorage(9);
+```
+
 上記のCOBOLプログラムを `cobj -fserial-variable xxx` で変換したとき、以下のようなJavaプログラムにしたい。
 
 ```java
