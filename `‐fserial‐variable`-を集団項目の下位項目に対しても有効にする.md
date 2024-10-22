@@ -37,9 +37,15 @@ b_a__grp = b_grp;
 b_b__grp = b_grp.getSubDataStorage(9);
 ```
 
-上記のCOBOLプログラムを `cobj -fserial-variable xxx` で変換したとき、以下のようなJavaプログラムにしたい。
+上記のCOBOLプログラムを `cobj -fserial-variable xxx` で変換したとき、以下のようなJavaプログラムにしたい。**※※※要確認※※※**
 
 ```java
+b_RETURN_CODE = new CobolDataStorage(4);  /* RETURN-CODE */
+b_grp = new CobolDataStorage(18);  /* grp */
+b_c = new CobolDataStorage(9);	/* c */
+b_d = new CobolDataStorage(9);	/* d */
+b_1__grp = b_grp;
+b_2__grp = b_grp.getSubDataStorage(9);
 ```
 
 # 対応の概略
