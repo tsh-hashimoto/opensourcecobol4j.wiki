@@ -91,3 +91,4 @@ parallel-tests:   'automake --add-missing' can install 'test-driver'
 
 # 対応結果
 * [PR#515](https://github.com/opensourcecobol/opensourcecobol4j/pull/515)
+  * `cobjrun` コマンドは削除しないことになったので、このPRはクローズされた。
