@@ -74,7 +74,7 @@ static char *get_java_identifier_base(struct cb_field *f) {
 }
 ```
 
-この関数を呼び出している箇所はいくつかあったが、関係ありそうなのは `joutput_init_method` の以下の部分。
+この関数を呼び出している箇所はいくつかあったが、関係ありそうなのは `joutput_init_method` の以下の部分（一部を抜粋）。
 
 ```c
 /* CobolDataStorage型変数の初期化(定数) */
@@ -124,5 +124,6 @@ if (base_cache) {
 ```
 
 # 実際の対応
+
 
 # 対応の結果
