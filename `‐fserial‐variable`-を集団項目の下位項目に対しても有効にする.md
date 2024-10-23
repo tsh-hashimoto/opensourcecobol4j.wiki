@@ -49,6 +49,11 @@ b_2_b__grp = b_5.getSubDataStorage(9);
 ```
 
 # 対応の概略
+今回の `-fserial-variable` のように、先頭に `f` がついているものはフラグとして扱われるオプションになる。そのフラグは、以下のように `flag.def` で定義されている。
+```
+CB_FLAG (cb_flag_serial_variable, "serial-variable",
+	 N_("Instead of embedding COBOL variable names in Java variable names, give them serial numbers."))
+```
 
 # 実際の対応
 
