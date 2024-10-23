@@ -74,6 +74,55 @@ static char *get_java_identifier_base(struct cb_field *f) {
 }
 ```
 
+この関数を呼び出している箇所はいくつかあったが、関係ありそうなのは `joutput_init_method` の以下の部分。
+
+```c
+/* CobolDataStorage型変数の初期化(定数) */
+if (base_cache) {
+  joutput_line("/* Data storage */\n");
+  joutput_line("cob_unifunc = null;\n");
+  base_cache = list_cache_sort(base_cache, &base_cache_cmp);
+  prevprog = NULL;
+  // EDIT
+  for (blp = base_cache; blp; blp = blp->next) {
+    char *base_name = get_java_identifier_base(blp->f);
+    if (blp->curr_prog != prevprog) {
+      prevprog = blp->curr_prog;
+      joutput_prefix();
+      joutput("/* PROGRAM-ID : %s */\n", prevprog);
+      joutput_prefix();
+      joutput("%s = new CobolDataStorage(%d);", base_name,
+              blp->f->memory_size);
+    } else {
+      joutput_prefix();
+      joutput("%s = new CobolDataStorage(%d);", base_name,
+              blp->f->memory_size);
+    }
+    free(base_name);
+    joutput("\t/* %s */\n", blp->f->name);
+  }
+  int i;
+  for (i = 0; i < data_storage_cache_count; ++i) {
+    struct data_storage_list *entry = sorted_data_storage_cache[i];
+    if (is_call_parameter(entry->top) && entry->f != entry->top) {
+      continue;
+    }
+    joutput_prefix();
+    joutput_field_storage(entry->f, entry->top);
+    joutput(" = ");
+    char *base_name = get_java_identifier_base(entry->top);
+    joutput("%s", base_name);
+    free(base_name);
+    if (entry->f->offset != 0) {
+      joutput(".getSubDataStorage(%d)", entry->f->offset);
+    }
+    joutput(";\n");
+  }
+  joutput("\n");
+  joutput_line("/* End of data storage */\n\n");
+}
+```
+
 # 実際の対応
 
 # 対応の結果
